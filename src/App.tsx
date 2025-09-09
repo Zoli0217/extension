@@ -1,15 +1,25 @@
 import { useState } from 'react'
 import './App.css'
 import ToggleSwitch from './components/ToggleSwitch'
+import ExtensionCard, { type ExtensionCardType } from './components/ExtensionCard'
 
 function App() {
 
+  let Hello: ExtensionCardType = {icon: "😍", title: 'Hello', description: 'Lorem ipsum2'}
+
+  let CardList : ExtensionCardType[] = [
+    {icon: "😁", title: 'AppleTree', description: 'Lorem ipsum4'},
+    {icon: "😂", title: 'World', description: 'Lorem ipsum3'}
+  ]
+
   return (
-    <>
-      <h1>Szia</h1>
+    <div className='cardHolder'>
+      <ExtensionCard icon='🤯' title='DevLens' description='Lorem ipsum'/>
+      <ExtensionCard {...Hello}/>
       
-      <ToggleSwitch/>
-    </>
+      { CardList.map((e, idx) => <ExtensionCard key={idx} {...e} />)}
+
+    </div>
   )
 }
 
